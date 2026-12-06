@@ -1,0 +1,25 @@
+#view { cursor: grab; }
+.go { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 6px 0; }
+.go button { padding: 4px 6px; font-size: 0.95em; display: flex; align-items: center; gap: 6px; justify-content: center; }
+.go .dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+.go button.here { background: var(--on); border-color: var(--on); }
+button.mini { min-height: 0; padding: 2px 8px; font-size: 0.9em; }
+
+.card { background: #0b1428; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; margin: 8px 0; }
+.card h3 { margin: 0 0 4px; font-size: 1.15em; display: flex; align-items: baseline; gap: 8px; }
+.card h3 small { font-size: 0.7em; color: var(--sub); font-weight: normal; }
+.card .feat { font-size: 0.88em; line-height: 1.6; margin: 4px 0 6px; }
+.card table { width: 100%; border-collapse: collapse; font-size: 0.88em; }
+.card td { padding: 2px 4px; border-top: 1px solid #ffffff14; }
+.card td:first-child { color: var(--sub); white-space: nowrap; }
+.card td:last-child { text-align: right; font-weight: bold; }
+.card .trip { margin-top: 6px; font-size: 0.86em; color: var(--accent); line-height: 1.5; }
+
+.tag.planet { font-size: 0.85em; padding: 1px 8px; }
+.tag.sky { font-size: 0.85em; }
+
+@media (max-width: 760px) {
+  .go { grid-template-columns: repeat(5, 1fr); }
+  .go button { font-size: 0.8em; padding: 2px; }
+  .go .dot { display: none; }
+}

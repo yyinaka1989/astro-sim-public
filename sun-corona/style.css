@@ -1,0 +1,2 @@
+.tag.info { font-weight: normal; font-size: 0.85em; background: rgba(8, 14, 28, 0.88); line-height: 1.35; text-align: center; }
+.tag.info b { color: var(--accent); }

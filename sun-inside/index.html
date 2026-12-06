@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>太陽のつくりと温度 | 天体シミュレーター</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%94%A5%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../shared/app.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": { "three": "../vendor/three/three.module.min.js" } }
+  </script>
+</head>
+<body>
+  <div id="view"></div>
+
+  <header id="topbar">
+    <a class="back" href="../">← メニュー</a>
+    <h1>太陽のつくりと温度</h1>
+  </header>
+
+  <div id="tags"></div>
+
+  <section id="controls">
+    <p class="note">ドラッグで、太陽を回して見られます。</p>
+    <label class="check"><input type="checkbox" id="cut" checked> 太陽を切って、中を見る</label>
+    <label class="check"><input type="checkbox" id="earth"> 地球の大きさとくらべる</label>
+    <label class="check"><input type="checkbox" id="names" checked> 名前と温度を表示する</label>
+
+    <h2>温度くらべ</h2>
+    <ul class="temps">
+      <li><span class="dot" style="background:#fff6d0"></span>中心部<b>約1600万℃</b></li>
+      <li><span class="dot" style="background:#c8d4ff"></span>コロナ<b>100万℃以上</b></li>
+      <li><span class="dot" style="background:#ffb03a"></span>太陽の表面<b>約6000℃</b></li>
+      <li><span class="dot" style="background:#4a2810"></span>黒点<b>4000℃以上</b></li>
+    </ul>
+
+    <h2>見つけよう</h2>
+    <p class="note">
+      ① 太陽で、いちばん温度が高いのはどこか。<br>
+      ② 黒点が暗く見えるのはなぜか。まわりの温度とくらべよう。<br>
+      ③ 太陽は、地球の何倍くらいの大きさか。
+    </p>
+    <details class="note">
+      <summary>ヒント・もっと知りたい人へ</summary>
+      <p>太陽は、おもに<b>水素とヘリウム</b>のガスでできた球です。半径は約70万km（地球の約109倍）。</p>
+      <p>黒点は、まわりより1500〜2000℃ほど温度が低いので、暗く見えます。</p>
+      <p>絵は、教科書の図5を参考にして、このシミュレーターのために描いた想像図です。</p>
+    </details>
+  </section>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

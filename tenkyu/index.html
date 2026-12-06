@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>天体シミュレーター</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8C%8F%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../src/style.css">
+  <script type="importmap">
+    { "imports": { "three": "../vendor/three/three.module.min.js" } }
+  </script>
+</head>
+<body>
+  <div id="view"></div>
+
+  <!-- 上部：視点の切り替えと日時 -->
+  <header id="topbar">
+    <button id="menuBtn" class="icon" aria-label="設定を開く">☰</button>
+    <div class="seg" role="tablist" aria-label="視点">
+      <button data-view="overview" class="on">外から見る<small>3D</small></button>
+      <button data-view="top">真上から見る<small>2D</small></button>
+      <button data-view="sky">自分の目で見る<small>空を見上げる</small></button>
+    </div>
+    <div id="clock">
+      <span id="clockDate"></span>
+      <span id="clockTime"></span>
+    </div>
+  </header>
+
+  <!-- 左：設定パネル -->
+  <aside id="panel">
+    <section>
+      <h2>観察する場所</h2>
+      <div class="chips" id="placeChips">
+        <button data-lat="90"   data-lon="135">北極</button>
+        <button data-lat="35.18" data-lon="136.91" class="on">名古屋</button>
+        <button data-lat="0"    data-lon="135">赤道</button>
+        <button data-lat="-35"  data-lon="135">南緯35°</button>
+        <button data-lat="-90"  data-lon="135">南極</button>
+      </div>
+      <label class="row">緯度 <output id="latOut"></output>
+        <input type="range" id="lat" min="-90" max="90" step="0.5" value="35.18">
+      </label>
+    </section>
+
+    <section>
+      <h2>日時</h2>
+      <div class="row2">
+        <input type="date" id="date">
+        <input type="time" id="time" step="60">
+      </div>
+      <label class="row">時刻 <input type="range" id="timeSlider" min="0" max="1439" step="1"></label>
+      <label class="row">日付 <input type="range" id="daySlider" min="0" max="364" step="1"></label>
+      <div class="chips" id="seasonChips">
+        <button data-md="3-20">春分</button>
+        <button data-md="6-21">夏至</button>
+        <button data-md="9-23">秋分</button>
+        <button data-md="12-22">冬至</button>
+        <button id="nowBtn">今</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>動かす</h2>
+      <div class="seg small" id="modeSeg">
+        <button data-mode="day" class="on">日周運動</button>
+        <button data-mode="year">年周運動</button>
+      </div>
+      <p class="hint" id="modeHint"></p>
+      <div class="row2">
+        <button id="playBtn" class="primary">▶ 動かす</button>
+        <select id="speed"></select>
+      </div>
+    </section>
+
+    <section>
+      <h2>星座をしぼる</h2>
+      <select id="focusSel"></select>
+      <p class="hint" id="focusHint"></p>
+    </section>
+
+    <section>
+      <h2>表示</h2>
+      <label class="check"><input type="checkbox" id="showSunPath" checked> 今日の太陽の通り道</label>
+      <label class="check"><input type="checkbox" id="showHourMarks" checked> 1時間ごとの太陽の位置</label>
+      <label class="check"><input type="checkbox" id="showSeasonPaths"> 夏至・春分秋分・冬至の通り道</label>
+      <label class="check"><input type="checkbox" id="showLines" checked> 星座線</label>
+      <label class="check"><input type="checkbox" id="showConName"> 星座名</label>
+      <label class="check"><input type="checkbox" id="showStarName" checked> 明るい星の名前</label>
+      <label class="check"><input type="checkbox" id="showEquator" checked> 天の赤道・黄道</label>
+      <label class="check"><input type="checkbox" id="showAxis" checked> 地軸の向き（天の北極・南極）</label>
+      <label class="check"><input type="checkbox" id="showGrid"> 方位・高度の目盛り</label>
+      <label class="check"><input type="checkbox" id="showStarsDay"> 昼間も星を見せる</label>
+      <label class="row">星の明るさ（何等星まで） <output id="magOut"></output>
+        <input type="range" id="mag" min="1" max="6" step="0.5" value="5">
+      </label>
+    </section>
+
+    <p class="credit">星のデータ: d3-celestial (BSD-3) / 3D: Three.js (MIT)</p>
+  </aside>
+
+  <!-- 自分の目で見る：いま向いている方角 -->
+  <div id="facing" hidden></div>
+  <!-- 真上から見る：見かたの説明 -->
+  <div id="topNote" hidden>透明半球を<b>真上から</b>見た図です（北が上・東が右）。地平線より上の天体だけを描いています。</div>
+
+  <!-- 右下：太陽の情報 -->
+  <div id="info"></div>
+
+  <!-- 空を見上げる：外から見た図の小窓（中身は3Dの描画を重ねる） -->
+  <div id="insetFrame" hidden><span>外から見ると…</span></div>
+
+  <!-- 空を見上げる：向きのボタン -->
+  <div id="lookBtns" hidden>
+    <button data-az="0">北</button><button data-az="90">東</button><button data-az="180">南</button><button data-az="270">西</button><button data-up="1">真上</button>
+  </div>
+
+  <script type="module" src="../src/main.js"></script>
+</body>
+</html>

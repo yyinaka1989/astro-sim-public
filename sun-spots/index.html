@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>太陽の自転と黒点 | 天体シミュレーター</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%98%80%EF%B8%8F%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../shared/app.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": { "three": "../vendor/three/three.module.min.js" } }
+  </script>
+</head>
+<body>
+  <div id="view"></div>
+
+  <header id="topbar">
+    <a class="back" href="../">← メニュー</a>
+    <h1>太陽の自転と黒点</h1>
+  </header>
+
+  <!-- 方角と黒点の名前（3Dの位置に合わせて動く） -->
+  <div id="tags"></div>
+  <div id="moveHint" class="tag small">黒点が動く向き →</div>
+
+  <section id="controls">
+    <label class="row">
+      日にち：<output id="dayOut">0</output> 日め
+      <input type="range" id="day" min="0" max="30" step="0.05" value="0">
+    </label>
+    <div class="btns">
+      <button id="play" class="primary">▶ 日にちを進める</button>
+      <button id="stamp">✏️ スケッチを残す</button>
+    </div>
+    <label class="check"><input type="checkbox" id="mirror"> 太陽投影板で見る（東西が逆になる）</label>
+    <label class="check"><input type="checkbox" id="axis"> 自転軸を見せる</label>
+    <label class="check"><input type="checkbox" id="names" checked> 黒点に名前をつける</label>
+
+    <h2>スケッチ（教科書 図2のように）</h2>
+    <div id="sketches"></div>
+    <button id="clear" style="display:none">スケッチを消す</button>
+
+    <h2>見つけよう</h2>
+    <p class="note">
+      ① 黒点は、どの向きに動くか。<br>
+      ② 真ん中にあるときと、縁に近いときで、黒点の形はどう変わるか。<br>
+      ③ 黒点は、およそ何日で太陽の裏側へ回り、また戻ってくるか。
+    </p>
+    <details class="note">
+      <summary>ヒント・もっと知りたい人へ</summary>
+      <p>黒点が一方向へ動き、形が変わるのは、太陽が<b>球</b>で、<b>自転</b>しているからです。</p>
+      <p><b>緯度で速さがちがう</b>：赤道に近い黒点は約25日、高緯度の黒点は約30日で1周します。（差動自転）</p>
+      <p>黒点の配置は、授業用に作ったモデルです。実際の太陽の黒点とはちがいます。</p>
+    </details>
+  </section>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

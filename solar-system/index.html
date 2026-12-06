@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>太陽系を旅する | 天体シミュレーター</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%AA%90%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../shared/app.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": { "three": "../vendor/three/three.module.min.js" } }
+  </script>
+</head>
+<body>
+  <div id="view"></div>
+
+  <header id="topbar">
+    <a class="back" href="../">← メニュー</a>
+    <h1>太陽系を旅する</h1>
+  </header>
+
+  <div id="tags"></div>
+
+  <section id="controls">
+    <h2>どこへ行く？</h2>
+    <div id="go" class="go"></div>
+    <div class="btns">
+      <button id="whole">🔭 太陽系の全体</button>
+      <button id="top">⬇ 真上から見る</button>
+    </div>
+
+    <div id="card" class="card"></div>
+
+    <h2>時間を進める</h2>
+    <div class="btns">
+      <button id="play" class="primary">▶ 公転させる</button>
+      <button data-speed="1">1秒で1日</button>
+      <button data-speed="30" class="on">1秒で1か月</button>
+      <button data-speed="365">1秒で1年</button>
+    </div>
+    <p class="note">日付：<b id="date"></b>（<button id="today" class="mini">今日にもどす</button>）</p>
+    <label class="check"><input type="checkbox" id="names" checked> 惑星の名前を表示する</label>
+    <label class="check"><input type="checkbox" id="orbits" checked> 公転の道すじ（軌道）を表示する</label>
+
+    <h2>見つけよう</h2>
+    <p class="note">
+      ① 太陽に近い惑星と遠い惑星で、公転周期はどうちがうか。<br>
+      ② 地球型惑星と木星型惑星で、大きさと平均密度をくらべよう。<br>
+      ③ 北（上）から見ると、惑星はどちら回りに公転しているか。
+    </p>
+    <details class="note">
+      <summary>この図の注意・もっと知りたい人へ</summary>
+      <p>本当の太陽系はとても広いので、この図では<b>距離をちぢめ、惑星を大きく</b>かいています。惑星どうしの大きさの割合や、太陽からの距離は、右の数字で確かめましょう。</p>
+      <p>惑星の位置は、軌道を円とみなして計算したおよその位置です。</p>
+      <p>数値は教科書の表1（『理科年表』による）です。絵は、教科書の図9・図10を参考にして描いた想像図です。</p>
+    </details>
+  </section>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
